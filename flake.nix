@@ -19,6 +19,10 @@
       pwm-cadence = { config, ... }: {
         boot.extraModulePackages = [ config.boot.kernelPackages.pwm-cadence ];
       };
+      dtbocfg = { config, ... }: {
+        boot.extraModulePackages = [ config.boot.kernelPackages.dtbocfg ];
+        boot.kernelModules = [ "dtbocfg" ];
+      };
     };
   };
 }
