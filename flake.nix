@@ -5,6 +5,12 @@
         vivado = final.callPackage ./pkgs/vivado/package.nix {
           installerModules = [ "Install Devices for Kria SOMs and Starter Kits" ];
         };
+
+        kernelPackagesExtensions = prev.kernelPackagesExtensions ++ [
+          (kernelPackages: _: {
+            pwm-cadence = kernelPackages.callPackage ./pkgs/pwm-cadence/package.nix { };
+          })
+        ];
       };
     };
     nixosModules = {
