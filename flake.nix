@@ -9,6 +9,7 @@
         kernelPackagesExtensions = prev.kernelPackagesExtensions ++ [
           (kernelPackages: _: {
             pwm-cadence = kernelPackages.callPackage ./pkgs/pwm-cadence/package.nix { };
+            dtbocfg = kernelPackages.callPackage ./pkgs/dtbocfg/package.nix { };
           })
         ];
       };
