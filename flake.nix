@@ -15,6 +15,9 @@
     };
     nixosModules = {
       kv260-minimal = ./modules/kv260-minimal.nix;
+      pwm-cadence = { config, ... }: {
+        boot.extraModulePackages = [ config.boot.kernelPackages.pwm-cadence ];
+      };
     };
   };
 }
